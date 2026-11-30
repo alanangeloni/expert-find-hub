@@ -11,6 +11,8 @@ interface SeoProps {
   ogType?: string;
   canonicalUrl?: string;
   noIndex?: boolean;
+  /** Overrides noIndex. Faceted directory URLs use "noindex, follow". */
+  robots?: string;
 }
 
 export const Seo: React.FC<SeoProps> = ({ 
@@ -21,13 +23,15 @@ export const Seo: React.FC<SeoProps> = ({
   ogImage,
   ogType = 'website',
   canonicalUrl,
-  noIndex = false
+  noIndex = false,
+  robots,
 }) => {
+  const robotsContent = robots ?? (noIndex ? 'noindex, nofollow' : undefined);
   return (
     <Helmet>
       <title>{title}</title>
       <meta name="description" content={description} />
-      {noIndex && <meta name="robots" content="noindex, nofollow" />}
+      {robotsContent && <meta name="robots" content={robotsContent} />}
       
       {/* Open Graph tags */}
       <meta property="og:title" content={title} />

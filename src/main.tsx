@@ -3,7 +3,10 @@ import { BrowserRouter } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import { QueryClient, hydrate } from '@tanstack/react-query'
 import App from './App.tsx'
+import { stripHomepageCanonical } from './lib/stripHomepageCanonical'
 import './index.css'
+
+stripHomepageCanonical(window.location.pathname)
 
 const queryClient = new QueryClient();
 const prerendered = (window as any).__RQ_STATE__;

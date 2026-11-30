@@ -434,6 +434,36 @@ const staticPages = [
     changefreq: 'monthly',
     priority: '0.7',
   },
+  {
+    path: '/accountant-registration',
+    title: seoTitle('Join as an Accountant'),
+    description: seoDescription(
+      'Register your accounting practice and get listed in the directory of vetted accountants',
+      'Submit your profile for review, free of charge.'
+    ),
+    changefreq: 'monthly',
+    priority: '0.6',
+  },
+  {
+    path: '/terms',
+    title: seoTitle('Terms of Service'),
+    description: seoDescription(
+      'Terms of Service for Financial Professional, the fiduciary advisor marketplace',
+      'These terms cover accounts, directory listings, and use of the site.'
+    ),
+    changefreq: 'yearly',
+    priority: '0.3',
+  },
+  {
+    path: '/privacy',
+    title: seoTitle('Privacy Policy'),
+    description: seoDescription(
+      'Privacy Policy explaining how Financial Professional collects, uses, and protects personal information',
+      'Applies to the advisor marketplace and related services.'
+    ),
+    changefreq: 'yearly',
+    priority: '0.3',
+  },
 ];
 
 const advisorLocation = (city, state) => [city, state].filter(Boolean).join(', ');

@@ -28,6 +28,7 @@ const labelForRawService = (raw: string) => {
 
 const AdvisorSearch = () => {
   const [searchParams] = useSearchParams();
+  const faceted = searchParams.toString().length > 0;
   const [filters, setFilters] = useState<AdvisorFilters>(EMPTY);
   const shuffleSeed = useShuffleSeed();
   const [visible, setVisible] = useState(18);
@@ -110,6 +111,7 @@ const AdvisorSearch = () => {
         title="Find a Financial Advisor | Financial Professional"
         description="Search vetted fiduciary financial advisors by specialty, location, and fees. Compare up to three advisors side by side and request an introduction free."
         canonicalUrl="https://financialprofessional.com/advisors"
+        robots={faceted ? "noindex, follow" : undefined}
       />
 
       <div className="advisor-search__hero">
