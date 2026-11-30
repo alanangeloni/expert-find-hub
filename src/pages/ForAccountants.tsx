@@ -15,7 +15,7 @@ const BENEFITS = [
   },
   {
     tone: "blue" as const,
-    title: "Sit next to fiduciary advisors.",
+    title: "Sit next to advisors.",
     body: "Cleaner handoffs for households that need both.",
   },
   {
@@ -41,7 +41,7 @@ const ForAccountants = () => {
     <div className="for-pro page-enter">
       <Seo
         title="For Accountants | Financial Professional"
-        description="List your CPA or tax practice on Financial Professional. Same marketplace as fiduciary advisors, clear specialties, and no pay-to-play rankings."
+        description="List your CPA or tax practice on Financial Professional. Same marketplace as financial advisors, clear specialties, and no pay-to-play rankings."
         canonicalUrl="https://financialprofessional.com/for-accountants"
       />
 
@@ -63,7 +63,7 @@ const ForAccountants = () => {
           </h1>
           <p className="for-pro__hero-sub">
             Taxes aren't an April-only problem. Financial Professional lists accountants alongside
-            fiduciary advisors so people can find the right professional for the job, and so you're
+            financial advisors so people can find the right professional for the job, and so you're
             discoverable next to the planners your clients already use.
           </p>
           <div className="for-pro__hero-actions">

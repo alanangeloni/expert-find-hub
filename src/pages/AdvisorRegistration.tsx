@@ -76,7 +76,7 @@ const AdvisorRegistration = () => {
       <div className="onboard-page page-enter">
         <Seo
           title="Join as a Financial Advisor | Financial Professional"
-          description="Register your advisory practice and get listed in the Financial Professional directory of vetted advisors."
+          description="Register your advisory practice and list it in the Financial Professional advisor directory."
           canonicalUrl="https://financialprofessional.com/advisor-registration"
         />
         <div className="onboard-loading">Loading your account…</div>
@@ -89,7 +89,7 @@ const AdvisorRegistration = () => {
       <div className="onboard-page page-enter">
         <Seo
           title="Join as a Financial Advisor | Financial Professional"
-          description="Register your advisory practice and get listed in the Financial Professional directory of vetted advisors."
+          description="Register your advisory practice and list it in the Financial Professional advisor directory."
           canonicalUrl="https://financialprofessional.com/advisor-registration"
         />
         <section className="onboard-hero">
@@ -208,7 +208,7 @@ const AdvisorRegistration = () => {
     <div className="onboard-page page-enter">
       <Seo
         title="Join as a Financial Advisor | Financial Professional"
-        description="Register your advisory practice and get listed in the Financial Professional directory of vetted advisors."
+        description="Register your advisory practice and list it in the Financial Professional advisor directory."
         canonicalUrl="https://financialprofessional.com/advisor-registration"
       />
       <section className="onboard-hero">

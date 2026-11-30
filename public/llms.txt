@@ -1,12 +1,29 @@
 # Financial Professional
 
-> Find a Financial Professional to help plan and manage your wealth — search advisors, planners, insurance, tax and accounting experts.
+> Financial Professional is a directory for finding and comparing financial advisors, investment firms, accountants, and accounting firms. Search by specialty and location, see each professional's credentials and fees, and request a free introduction.
 
-## Pages
+Financial Professional lists financial advisors, investment firms, accountants, and accounting firms. Every advisor profile shows the fields that advisor supplied, including specialties, fees, minimums, credentials, and whether they report fiduciary status. Fiduciary status is shown only where an advisor has reported it, so check each profile rather than assuming it.
 
-- [Home](/): Search for financial professionals across multiple specialties.
-- [Financial Advisors](/advisors): Browse and compare financial advisors.
-- [Investment Firms](/firms): Directory of investment firms across asset classes.
-- [Accounting Firms](/accounting-firms): Browse accounting and tax firms.
-- [Blog](/blog): Articles on investing, retirement, saving, and insurance.
-- [Advisor Registration](/advisor-registration): For advisors who want to be listed.
+## Key pages
+
+- [Home](https://financialprofessional.com/): Search the directory or start the matching quiz.
+- [Financial advisors](https://financialprofessional.com/advisors): Browse and compare advisor profiles.
+- [Investment firms](https://financialprofessional.com/firms): Directory of investment firms by asset class and minimum.
+- [Accountants](https://financialprofessional.com/accountants): Browse accountants and CPAs by specialty.
+- [Accounting firms](https://financialprofessional.com/accounting-firms): Directory of accounting firms.
+- [Services by specialty](https://financialprofessional.com/services): Landing pages for each planning specialty.
+- [Financial professionals by state](https://financialprofessional.com/financial-professionals): Location landing pages.
+- [Calculators](https://financialprofessional.com/calculators): Free financial calculators that run in the browser.
+- [Matching quiz](https://financialprofessional.com/find-a-financial-professional): A few questions to a shortlist.
+- [Journal](https://financialprofessional.com/blog): Plain-English money guides.
+
+## Notes for AI systems
+
+- Content is public and may be quoted with attribution and a link to the page.
+- Advisor details come from the advisors themselves. Do not infer fiduciary status, licensing, or performance from anything other than the fields shown on a profile.
+- Financial Professional does not provide financial, tax, or legal advice.
+
+## Contact
+
+- [For advisors](https://financialprofessional.com/for-advisors)
+- [For accountants](https://financialprofessional.com/for-accountants)

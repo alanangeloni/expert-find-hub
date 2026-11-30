@@ -77,7 +77,7 @@ const AccountantRegistration = () => {
       <div className="onboard-page page-enter">
         <Seo
           title="Join as an Accountant | Financial Professional"
-          description="Register your accounting practice and get listed in the Financial Professional directory of vetted accountants."
+          description="Register your accounting practice and list it in the Financial Professional accountant directory."
           canonicalUrl="https://financialprofessional.com/accountant-registration"
         />
         <div className="onboard-loading">Loading your account…</div>
@@ -90,7 +90,7 @@ const AccountantRegistration = () => {
       <div className="onboard-page page-enter">
         <Seo
           title="Join as an Accountant | Financial Professional"
-          description="Register your accounting practice and get listed in the Financial Professional directory of vetted accountants."
+          description="Register your accounting practice and list it in the Financial Professional accountant directory."
           canonicalUrl="https://financialprofessional.com/accountant-registration"
         />
         <section className="onboard-hero">
@@ -203,7 +203,7 @@ const AccountantRegistration = () => {
     <div className="onboard-page page-enter">
       <Seo
         title="Join as an Accountant | Financial Professional"
-        description="Register your accounting practice and get listed in the Financial Professional directory of vetted accountants."
+        description="Register your accounting practice and list it in the Financial Professional accountant directory."
         canonicalUrl="https://financialprofessional.com/accountant-registration"
       />
       <section className="onboard-hero">

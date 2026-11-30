@@ -90,13 +90,38 @@ const AdvisorDetailPage = () => {
           "@context": "https://schema.org",
           "@graph": [
             {
-              "@type": "FinancialService",
+              "@type": "Person",
+              "@id": `https://financialprofessional.com/advisors/${slug}#person`,
               name: advisor.name,
               jobTitle: advisor.position || "Financial Advisor",
               description: pageDescription,
               image: advisor.headshot_url || undefined,
               url: `https://financialprofessional.com/advisors/${slug}`,
-              areaServed: location || undefined,
+              sameAs: advisor.website_url || undefined,
+              worksFor: advisor.firm_name
+                ? { "@type": "Organization", name: advisor.firm_name }
+                : undefined,
+              address:
+                advisor.city || advisor.state_hq
+                  ? {
+                      "@type": "PostalAddress",
+                      addressLocality: advisor.city || undefined,
+                      addressRegion: advisor.state_hq || undefined,
+                      addressCountry: "US",
+                    }
+                  : undefined,
+              knowsAbout: services.length > 0 ? services : undefined,
+              hasCredential: designations.length > 0 ? designations : undefined,
+              // Only stated when the advisor's own profile reports it.
+              additionalProperty: advisor.fiduciary
+                ? [
+                    {
+                      "@type": "PropertyValue",
+                      name: "Fiduciary status",
+                      value: "Reported by advisor",
+                    },
+                  ]
+                : undefined,
             },
             {
               "@type": "BreadcrumbList",
@@ -410,7 +435,7 @@ const AdvisorDetailPage = () => {
             <div className="advisor-detail__card advisor-detail__card--muted">
               <h3>Why people trust this directory</h3>
               <ul className="advisor-detail__trust">
-                <li>Every advisor is independently reviewed before listing.</li>
+                <li>Profiles are reviewed before listing.</li>
                 <li>No cost, no obligation to connect with an advisor.</li>
                 <li>Compare fees, minimums, and credentials transparently.</li>
               </ul>

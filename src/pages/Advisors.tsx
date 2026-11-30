@@ -108,7 +108,7 @@ const AdvisorSearch = () => {
     <div className="advisor-search page-enter">
       <Seo
         title="Find a Financial Advisor | Financial Professional"
-        description="Search vetted fiduciary financial advisors by specialty, location, and fees. Compare up to three advisors side by side and request an introduction free."
+        description="Search financial advisors by specialty, location, and fees. See each advisor's credentials and fiduciary status, compare up to three side by side, and request an introduction free."
         canonicalUrl="https://financialprofessional.com/advisors"
       />
 
@@ -123,7 +123,8 @@ const AdvisorSearch = () => {
               <em>Financial Advisor</em>
             </h1>
             <p className="advisor-search__sub">
-              Search vetted fiduciaries by specialty, location, fees, and more. Compare up to 3 side by side.
+              Search advisors by specialty, location, fees, and more. See fiduciary status on each
+              profile, and compare up to 3 side by side.
             </p>
           </div>
           <div className="advisor-search__hero-cta">

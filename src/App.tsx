@@ -47,6 +47,7 @@ import AppPage from "./pages/App";
 import { CompareProvider } from "./contexts/CompareContext";
 import CompareTray from "./components/compare/CompareTray";
 import CompareModal from "./components/compare/CompareModal";
+import { AiReferralTracker } from "./components/analytics/AiReferralTracker";
 import { MatchingQuizPage } from "./features/matching-quiz";
 
 const App = ({ queryClient }: { queryClient: QueryClient }) => (
@@ -57,6 +58,7 @@ const App = ({ queryClient }: { queryClient: QueryClient }) => (
         <AuthProvider>
           <CompareProvider>
           <ScrollToTop />
+          <AiReferralTracker />
           <div className="min-h-screen bg-background font-sans antialiased">
             <Header />
             <div className="flex flex-col min-h-screen">

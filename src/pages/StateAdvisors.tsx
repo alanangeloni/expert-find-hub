@@ -125,7 +125,7 @@ const StateAdvisors = () => {
   const description =
     count > 0
       ? seoDescription(
-          `Compare ${count} vetted financial professionals in ${state}`,
+          `Compare ${count} financial professionals in ${state}`,
           "See specialties, fees, minimums, and credentials, then request a meeting free."
         )
       : seoDescription(
@@ -188,7 +188,7 @@ const StateAdvisors = () => {
           <p className="state-page__intro">
             {count > 0 ? (
               <>
-                {count} vetted financial {count === 1 ? "professional is" : "professionals are"} listed in {state}
+                {count} financial {count === 1 ? "professional is" : "professionals are"} listed in {state}
                 {cities.length > 0 ? `, including practices in ${listToSentence(cities)}` : ""}.
                 {topSpecialties.length > 0
                   ? ` They specialize in areas such as ${listToSentence(topSpecialties.slice(0, 3))}.`
@@ -198,7 +198,7 @@ const StateAdvisors = () => {
             ) : (
               <>
                 We have not listed a financial professional headquartered in {state} yet. Browse the full directory to
-                find a fiduciary who works with clients remotely across the country.
+                find a professional who works with clients remotely across the country.
               </>
             )}
           </p>

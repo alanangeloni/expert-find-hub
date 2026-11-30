@@ -200,7 +200,7 @@ const Blog = () => {
         <section className="blog-page__band">
           <div className="blog-page__band-copy">
             <h2>Ready to put this into practice?</h2>
-            <p>Match with fiduciary advisors who fit your goals, or compare a shortlist side by side.</p>
+            <p>Find financial advisors who fit your goals, or compare a shortlist side by side.</p>
           </div>
           <div className="blog-page__band-actions">
             <Link to="/find-a-financial-professional" className="btn btn--green btn--lg">

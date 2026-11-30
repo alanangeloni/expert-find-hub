@@ -125,7 +125,8 @@ export default function CalculatorGuide({ name, guide, article }: Props) {
             ))}
             <p className="calc-guide__disclaimer">
               These figures are estimates to help you understand the tradeoff. They are not tax, legal, insurance, or
-              investment advice. A fiduciary can look at the same numbers in the context of the rest of your plan.
+              investment advice. A financial advisor can look at the same numbers in the context of the rest of your
+              plan.
             </p>
           </section>
         </div>
@@ -145,7 +146,7 @@ export default function CalculatorGuide({ name, guide, article }: Props) {
         <div className="blog-post__side-card blog-post__side-card--accent">
           <span className="blog-post__side-eyebrow">Next step</span>
           <h3>Use the number with an advisor</h3>
-          <p>Send this result into the matching quiz when you want a fiduciary to look at the same figures.</p>
+          <p>Send this result into the matching quiz when you want a financial advisor to look at the same figures.</p>
           <Link to="/find-a-financial-professional" className="btn btn--primary btn--sm">
             Take the matching quiz
           </Link>

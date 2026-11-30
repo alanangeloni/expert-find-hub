@@ -15,7 +15,7 @@ const Calculators = () => {
     <div className="firm-search page-enter">
       <Seo
         title="Financial Calculators | Financial Professional"
-        description="Run mortgage, debt, savings, retirement, and tax calculators in your browser, then match with a fiduciary advisor using the same numbers."
+        description="Run mortgage, debt, savings, retirement, and tax calculators in your browser, then review the numbers with a financial advisor you choose."
         canonicalUrl="https://financialprofessional.com/calculators"
       />
 

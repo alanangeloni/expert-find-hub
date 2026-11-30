@@ -461,7 +461,7 @@ const SignUp = () => {
             </div>
           </form>
           <p className="auth-trust">
-            Free to create. Trusted directory of fiduciary professionals.
+            Free to create. Browse financial professionals and compare their profiles.
           </p>
         </div>
       </div>

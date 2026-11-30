@@ -247,7 +247,7 @@ const MatchQuiz = () => {
                         <span />
                       </span>
                       <span>
-                        Fiduciary only <em>— legally obligated to put you first</em>
+                        Fiduciary only <em>— show advisors who report fiduciary status</em>
                       </span>
                     </button>
                     <div>

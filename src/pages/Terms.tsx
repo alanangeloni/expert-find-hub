@@ -6,7 +6,7 @@ const Terms = () => {
     <div className="legal-page page-enter">
       <Seo
         title="Terms of Service | Financial Professional"
-        description="Terms of Service for Financial Professional, the fiduciary advisor marketplace."
+        description="Terms of Service for Financial Professional, the financial advisor directory."
         canonicalUrl="https://financialprofessional.com/terms"
       />
 

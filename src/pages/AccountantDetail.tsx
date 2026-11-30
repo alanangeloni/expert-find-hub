@@ -366,7 +366,7 @@ const AccountantDetail = () => {
             <div className="advisor-detail__card advisor-detail__card--muted">
               <h3>Why people trust this directory</h3>
               <ul className="advisor-detail__trust">
-                <li>Every professional is independently reviewed before listing.</li>
+                <li>Profiles are reviewed before listing.</li>
                 <li>No cost, no obligation to connect.</li>
                 <li>Compare credentials and specialties transparently.</li>
               </ul>

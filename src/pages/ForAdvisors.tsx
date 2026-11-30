@@ -26,7 +26,7 @@ const BENEFITS = [
   {
     tone: "green" as const,
     title: "Fiduciary-first matching.",
-    body: "Shoppers come in looking for that standard.",
+    body: "Households can filter for advisors who report fiduciary status.",
   },
   {
     tone: "blue" as const,
@@ -51,7 +51,7 @@ const ForAdvisors = () => {
     <div className="for-pro page-enter">
       <Seo
         title="For Advisors | Financial Professional"
-        description="List your fiduciary advisory practice on Financial Professional. Flat membership to be listed, no pay-per-click, and rankings that aren't for sale."
+        description="List your advisory practice on Financial Professional. Flat membership to be listed, no pay-per-click, and rankings that aren't for sale."
         canonicalUrl="https://financialprofessional.com/for-advisors"
       />
 
@@ -72,8 +72,8 @@ const ForAdvisors = () => {
             for a <em>financial advisor</em>
           </h1>
           <p className="for-pro__hero-sub">
-            Financial Professional is a consumer marketplace that matches households with vetted
-            financial professionals. Create a profile, show fees and specialties clearly, and show
+            Financial Professional is a consumer marketplace that matches households with financial
+            professionals. Create a profile, show fees and specialties clearly, and show
             up when someone is ready to talk. Not when a lead vendor is ready to bill you.
           </p>
           <div className="for-pro__hero-actions">
@@ -111,12 +111,12 @@ const ForAdvisors = () => {
             <h2>
               Built for RIAs and
               <br />
-              <em>fiduciary advisors</em>
+              <em>independent advisors</em>
             </h2>
           </div>
           <div className="for-pro__who-card">
             <p>
-              RIAs and fiduciary advisors who want inbound from people comparing professionals, not
+              RIAs, independent advisors, and planners who want inbound from people comparing professionals, not
               shared dialer leads.
             </p>
           </div>

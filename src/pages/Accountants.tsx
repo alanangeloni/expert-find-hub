@@ -102,7 +102,7 @@ const Accountants = () => {
     <div className="advisor-search page-enter">
       <Seo
         title="Find an Accountant or CPA | Financial Professional"
-        description="Search vetted accountants and CPAs by specialty, service, location, and credentials. Compare pricing and industries served, then request an introduction free."
+        description="Search accountants and CPAs by specialty, service, location, and credentials. Compare pricing and industries served, then request an introduction free."
         canonicalUrl="https://financialprofessional.com/accountants"
       />
 
@@ -115,7 +115,7 @@ const Accountants = () => {
               Find your <em>Accountant</em>
             </h1>
             <p className="advisor-search__sub">
-              Search vetted accountants and CPAs by specialty, service, location, and credentials.
+              Search accountants and CPAs by specialty, service, location, and credentials.
             </p>
           </div>
           <div className="advisor-search__hero-cta">

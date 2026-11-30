@@ -340,7 +340,7 @@ const MatchingQuizPage = () => {
     <>
       <Seo
         title="Find a Financial Professional | Matching Quiz"
-        description="Take our 2-minute quiz to get matched with vetted accountants and fiduciary financial advisors. Free, private, and no obligation."
+        description="Take our 2-minute quiz to get matched with financial advisors and accountants. Free, private, and no obligation."
         canonicalUrl="https://financialprofessional.com/find-a-financial-professional"
       />
       {showShell ? (

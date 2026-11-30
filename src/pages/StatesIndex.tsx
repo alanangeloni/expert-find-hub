@@ -54,7 +54,7 @@ const StatesIndex = () => {
     <div className="states-page page-enter">
       <Seo
         title="Financial Professionals by State | Financial Professional"
-        description="Find a financial professional in your state. Browse vetted fiduciary advisors and firms across all 50 states, Washington, D.C., and Puerto Rico."
+        description="Find a financial professional in your state. Browse financial advisors and firms across all 50 states, Washington, D.C., and Puerto Rico."
         canonicalUrl={`${BASE}/financial-professionals`}
         structuredData={structuredData}
       />
@@ -67,7 +67,7 @@ const StatesIndex = () => {
             Browse Financial Professionals <em>by State</em>
           </h1>
           <p className="states-page__sub">
-            Find vetted financial professionals, fiduciary advisors, and wealth management firms in your state. Every
+            Find financial professionals, advisors, and wealth management firms in your state. Every
             profile is reviewed before it appears in the directory.
           </p>
         </div>
