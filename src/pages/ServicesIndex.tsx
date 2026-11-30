@@ -51,7 +51,7 @@ const ServicesIndex = () => {
     <div className="services-page page-enter">
       <Seo
         title="Financial Advisor Services by Specialty"
-        description="Browse financial professionals by specialty, from retirement and tax planning to estate, business, and investment management. Compare vetted fiduciaries free."
+        description="Browse financial professionals by specialty, from retirement and tax planning to estate, business, and investment management. Compare credentials, fees, and minimums free."
         canonicalUrl={`${BASE}/services`}
         structuredData={structuredData}
       />
@@ -67,7 +67,7 @@ const ServicesIndex = () => {
               <em>by Specialty</em>
             </h1>
             <p className="services-page__sub">
-              Every financial situation is different. Start with the specialty you need, then compare vetted fiduciary
+              Every financial situation is different. Start with the specialty you need, then compare
               professionals on credentials, fees, and minimums.
             </p>
           </div>

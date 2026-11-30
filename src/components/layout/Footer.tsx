@@ -13,7 +13,7 @@ const Footer = () => {
             />
           </div>
           <p className="footer__tagline">
-            The modern way to find a fiduciary financial advisor who truly fits your life.
+            Find a financial advisor who truly fits your life.
           </p>
         </div>
 

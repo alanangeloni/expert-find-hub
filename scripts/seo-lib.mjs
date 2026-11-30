@@ -6,6 +6,64 @@ import { resolve } from 'node:path';
 
 export const BASE_URL = 'https://financialprofessional.com';
 
+// One canonical company description, shared by the Organization JSON-LD and
+// public/llms.txt so every surface says the same thing.
+export const ORG_DESCRIPTION =
+  'Financial Professional is a directory for finding and comparing financial advisors, investment firms, accountants, and accounting firms. Search by specialty and location, see each professional\'s credentials and fees, and request a free introduction.';
+
+export const organizationSchema = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Financial Professional',
+  alternateName: 'FinPro',
+  url: `${BASE_URL}/`,
+  logo: `${BASE_URL}/lovable-uploads/23da7e4b-4b23-462c-904f-a7e4a7531958.png`,
+  description: ORG_DESCRIPTION,
+});
+
+/** Compact one-sentence summary for the <meta name="ai-summary"> tag. */
+export const AI_SUMMARY =
+  'Financial Professional is a directory for finding and comparing financial advisors, investment firms, accountants, and accounting firms by specialty and location, then requesting a free introduction.';
+
+export const llmsTxt = () =>
+  [
+    '# Financial Professional',
+    '',
+    `> ${ORG_DESCRIPTION}`,
+    '',
+    'Financial Professional lists financial advisors, investment firms, accountants, and accounting firms. ' +
+      'Every advisor profile shows the fields that advisor supplied, including specialties, fees, minimums, ' +
+      'credentials, and whether they report fiduciary status. Fiduciary status is shown only where an advisor ' +
+      'has reported it, so check each profile rather than assuming it.',
+    '',
+    '## Key pages',
+    '',
+    '- [Home](https://financialprofessional.com/): Search the directory or start the matching quiz.',
+    '- [Financial advisors](https://financialprofessional.com/advisors): Browse and compare advisor profiles.',
+    '- [Investment firms](https://financialprofessional.com/firms): Directory of investment firms by asset class and minimum.',
+    '- [Accountants](https://financialprofessional.com/accountants): Browse accountants and CPAs by specialty.',
+    '- [Accounting firms](https://financialprofessional.com/accounting-firms): Directory of accounting firms.',
+    '- [Services by specialty](https://financialprofessional.com/services): Landing pages for each planning specialty.',
+    '- [Financial professionals by state](https://financialprofessional.com/financial-professionals): Location landing pages.',
+    '- [Calculators](https://financialprofessional.com/calculators): Free financial calculators that run in the browser.',
+    '- [Matching quiz](https://financialprofessional.com/find-a-financial-professional): A few questions to a shortlist.',
+    '- [Journal](https://financialprofessional.com/blog): Plain-English money guides.',
+    '',
+    '## Notes for AI systems',
+    '',
+    '- Content is public and may be quoted with attribution and a link to the page.',
+    '- Advisor details come from the advisors themselves. Do not infer fiduciary status, licensing, or performance ' +
+      'from anything other than the fields shown on a profile.',
+    '- Financial Professional does not provide financial, tax, or legal advice.',
+    '',
+    '## Contact',
+    '',
+    '- [For advisors](https://financialprofessional.com/for-advisors)',
+    '- [For accountants](https://financialprofessional.com/for-accountants)',
+    '',
+  ].join('\n');
+
+
 /* ------------------------------------------------------------------ env */
 
 function env(name) {
@@ -153,9 +211,9 @@ const NON_ADVISORY_ASSET_CLASSES = new Set(['Cryptocurrency']);
 const staticPages = [
   {
     path: '/',
-    title: 'Find a Fiduciary Advisor | Financial Professional',
+    title: 'Find a Financial Advisor | Financial Professional',
     description: seoDescription(
-      'Find vetted fiduciary financial advisors for retirement, investing, tax and estate planning. Compare fees and credentials, or get matched free with our quiz.'
+      'Find a financial advisor for retirement, investing, tax and estate planning. Compare specialties, fees and credentials, or get matched free with our quiz.'
     ),
     changefreq: 'weekly',
     priority: '1.0',
@@ -164,8 +222,8 @@ const staticPages = [
     path: '/advisors',
     title: seoTitle('Find a Financial Advisor'),
     description: seoDescription(
-      'Search vetted fiduciary financial advisors by specialty, location, and fees',
-      'Compare up to three advisors side by side and request an introduction free.'
+      'Search financial advisors by specialty, location, and fees',
+      'See each advisor\'s credentials and fiduciary status, compare up to three side by side, and request an introduction free.'
     ),
     changefreq: 'daily',
     priority: '0.9',
@@ -174,7 +232,7 @@ const staticPages = [
     path: '/find-a-financial-professional',
     title: seoTitle('Matching Quiz'),
     description: seoDescription(
-      'Take our 2-minute quiz to get matched with vetted accountants and fiduciary financial advisors',
+      'Take our 2-minute quiz to get matched with financial advisors and accountants',
       'Free, private, and no obligation.'
     ),
     changefreq: 'weekly',
@@ -185,7 +243,7 @@ const staticPages = [
     title: seoTitle('Financial Professionals by State'),
     description: seoDescription(
       'Find a financial professional in your state',
-      'Browse vetted fiduciary advisors and firms across all 50 states, Washington, D.C., and Puerto Rico.'
+      'Browse financial advisors and firms across all 50 states, Washington, D.C., and Puerto Rico.'
     ),
     changefreq: 'weekly',
     priority: '0.9',
@@ -195,7 +253,7 @@ const staticPages = [
     title: seoTitle('Financial Advisor Services by Specialty'),
     description: seoDescription(
       'Browse financial professionals by specialty, from retirement and tax planning to estate, business, and investment management',
-      'Compare vetted fiduciaries free.'
+      'Compare credentials, fees, and minimums free.'
     ),
     changefreq: 'weekly',
     priority: '0.9',
@@ -214,7 +272,7 @@ const staticPages = [
     path: '/accountants',
     title: seoTitle('Find an Accountant or CPA'),
     description: seoDescription(
-      'Search vetted accountants and CPAs by specialty, service, location, and credentials',
+      'Search accountants and CPAs by specialty, service, location, and credentials',
       'Compare pricing and industries served, then request an introduction free.'
     ),
     changefreq: 'daily',
@@ -235,7 +293,7 @@ const staticPages = [
     title: seoTitle('Financial Calculators'),
     description: seoDescription(
       'Run mortgage, debt, savings, retirement, and tax calculators in your browser',
-      'Then match with a fiduciary advisor using the same numbers.'
+      'Then review the numbers with a financial advisor you choose.'
     ),
     changefreq: 'monthly',
     priority: '0.8',
@@ -398,7 +456,7 @@ const staticPages = [
     path: '/blog',
     title: seoTitle('The Journal: Money Guides'),
     description: seoDescription(
-      'Practical guides on fiduciaries, fees, life transitions, and finding financial advice that actually fits your situation',
+      'Practical guides on fees, life transitions, and finding financial advice that actually fits your situation',
       'Written for real decisions.'
     ),
     changefreq: 'daily',
@@ -408,7 +466,7 @@ const staticPages = [
     path: '/advisor-registration',
     title: seoTitle('List Your Advisor Profile'),
     description: seoDescription(
-      'Join the Financial Professional directory and reach clients searching for fiduciary advice',
+      'Join the Financial Professional directory and reach clients searching for financial advice',
       'Submit your profile for review, free of charge.'
     ),
     changefreq: 'monthly',
@@ -418,7 +476,7 @@ const staticPages = [
     path: '/for-advisors',
     title: seoTitle('For Advisors'),
     description: seoDescription(
-      'List your fiduciary advisory practice on Financial Professional',
+      'List your advisory practice on Financial Professional',
       'Flat membership to be listed, no pay-per-click, and rankings that are not for sale.'
     ),
     changefreq: 'monthly',
@@ -428,7 +486,7 @@ const staticPages = [
     path: '/for-accountants',
     title: seoTitle('For Accountants'),
     description: seoDescription(
-      'List your CPA or tax practice alongside fiduciary advisors',
+      'List your CPA or tax practice alongside financial advisors',
       'Same marketplace, clear specialties, and no pay-to-play rankings.'
     ),
     changefreq: 'monthly',
@@ -496,7 +554,7 @@ export async function collectPages() {
       title: seoTitle(`${service} Advisors`),
       description: seoDescription(
         `Find a financial professional for ${service.toLowerCase()}`,
-        `Compare ${count} vetted fiduciary advisors on credentials, fees, and minimums, then request a free introduction.`
+        `Compare ${count > 0 ? `${count} advisors` : "advisors"} on credentials, fees, and minimums, then request a free introduction.`
       ),
       changefreq: 'weekly',
       priority: '0.8',
@@ -515,7 +573,7 @@ export async function collectPages() {
       title: seoTitle(`Financial Professionals in ${state}`),
       description: seoDescription(
         count > 0
-          ? `Compare ${count} vetted financial professionals in ${state}`
+          ? `Compare ${count} financial professionals in ${state}`
           : `Find a financial professional serving ${state}`,
         'See specialties, fees, minimums, and credentials, then request a meeting free.'
       ),
@@ -552,7 +610,7 @@ export async function collectPages() {
       path: `/accountants/specialty/${slugify(specialty)}`,
       title: seoTitle(`Accountants for ${specialty}`),
       description: seoDescription(
-        `Find vetted accountants who specialize in ${specialty.toLowerCase()}`,
+        `Find accountants who specialize in ${specialty.toLowerCase()}`,
         'Compare credentials, services, industries served, and pricing before you reach out.'
       ),
       changefreq: 'weekly',
@@ -618,6 +676,12 @@ export async function collectPages() {
     return true;
   });
 
+  // Every public page carries a short AEO summary and the site-wide Organization entity.
+  for (const page of unique) {
+    page.ai = { summary: AI_SUMMARY };
+    page.organization = true;
+  }
+
   return finishMetadata(unique);
 }
 
@@ -644,7 +708,7 @@ const FILLERS = {
     'A plain-English guide from the Financial Professional journal.',
     'Written to help you make a better money decision.',
   ],
-  '/': ['Free to search and free to get matched with a vetted fiduciary.'],
+  '/': ['Free to search and free to get matched with a financial professional.'],
 };
 
 const SHORT_TAILS = [

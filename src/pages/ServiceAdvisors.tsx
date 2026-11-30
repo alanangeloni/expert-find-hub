@@ -161,7 +161,7 @@ const ServiceAdvisors = () => {
   const faqs = serviceFaqs(service);
   const description = seoDescription(
     `Find a financial professional for ${service.toLowerCase()}`,
-    `Compare ${count > 0 ? `${count} vetted` : "vetted"} fiduciary advisors on credentials, fees, and minimums, then request a free introduction.`
+    `Compare ${count > 0 ? `${count} advisors` : "advisors"} on credentials, fees, and minimums, then request a free introduction.`
   );
 
   const structuredData = {
@@ -227,14 +227,14 @@ const ServiceAdvisors = () => {
             {definition}{" "}
             {count > 0 ? (
               <>
-                {count} vetted {count === 1 ? "professional offers" : "professionals offer"} this service
+                {count} {count === 1 ? "professional offers" : "professionals offer"} this service
                 {topStates.length > 0 ? `, with practices in ${listToSentence(topStates.slice(0, 3))}` : ""}. Compare
                 credentials, fees, and minimums, then request an introduction free.
               </>
             ) : (
               <>
-                We have not listed a professional for this specialty yet. Browse the full directory to find a fiduciary
-                who works with clients nationwide.
+                We have not listed a professional for this specialty yet. Browse the full directory to find a
+                professional who works with clients nationwide.
               </>
             )}
           </p>

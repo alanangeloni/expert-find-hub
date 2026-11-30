@@ -1,4 +1,4 @@
-import { absoluteUrl, htmlEscape } from './seo-lib.mjs';
+import { absoluteUrl, htmlEscape, organizationSchema } from './seo-lib.mjs';
 
 // Replace template and previously injected tags with one route-owned set.
 export function applyHead(template, page) {
@@ -14,6 +14,8 @@ export function applyHead(template, page) {
   };
   let html = template
     .replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, '')
+    // The template owns one Organization block; each page gets exactly one.
+    .replace(/<script\b[^>]*application\/ld\+json[^>]*>[\s\S]*?<\/script>/gi, '')
     .replace(/<link\b[^>]*>/gi, (tag) => /\brel\s*=\s*["']canonical["']/i.test(tag) ? '' : tag)
     .replace(/<meta\b[^>]*>/gi, (tag) => {
       const key = tag.match(/\b(?:name|property)\s*=\s*["']([^"']+)["']/i)?.[1];
@@ -26,5 +28,15 @@ export function applyHead(template, page) {
       `<meta ${key.startsWith('og:') ? 'property' : 'name'}="${key}" content="${htmlEscape(value)}" />`
     ),
   ];
+  if (page.organization) {
+    tags.push(`<script type="application/ld+json">${JSON.stringify(organizationSchema())}</script>`);
+  }
+  if (page.ai) {
+    // Point answer engines at the plain-text summary and the crawl rules.
+    tags.push(
+      `<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />`,
+      `<meta name="ai-summary" content="${htmlEscape(page.ai.summary)}" />`
+    );
+  }
   return html.replace('</head>', `${tags.join('\n')}\n</head>`);
 }

@@ -21,7 +21,7 @@ const lower = (service: string) => service.toLowerCase();
 
 export const serviceChecklist = (service: string): string[] => [
   `Direct, ongoing experience with ${lower(service)}, not just a passing mention on their profile.`,
-  "Fiduciary status, so their advice is legally required to serve your interests first.",
+  "Whether the professional reports fiduciary status, so you know what standard applies.",
   "Relevant credentials such as CFP, CFA, CPA, or a designation specific to your situation.",
   "A fee structure you understand up front: flat fee, hourly, or a percentage of assets.",
   "A minimum investment requirement that matches where you are today.",

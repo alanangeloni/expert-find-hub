@@ -78,11 +78,11 @@ const FAQS = [
   },
   {
     q: "What does fiduciary actually mean?",
-    a: "A fiduciary is legally required to put your interests ahead of their own. That means no product commissions steering the advice you receive.",
+    a: "A fiduciary is legally required to put your interests ahead of their own. Each advisor profile shows whether that advisor reports fiduciary status, so you can check it before you reach out.",
   },
   {
-    q: "How are advisors vetted?",
-    a: "We verify credentials, registrations, and disclosures. You should always confirm details on the SEC's Investment Adviser Public Disclosure database before engaging anyone.",
+    q: "How are advisors screened?",
+    a: "Advisors submit their own profile details, and we review listings before they appear. We show what each advisor reports and do not independently certify credentials. You should always confirm details on the SEC's Investment Adviser Public Disclosure database before engaging anyone.",
   },
   {
     q: "Do I need a minimum amount of money?",
@@ -125,8 +125,8 @@ const HomePage = () => {
             <span className="home-hero__title-serif">with a Financial Professional</span>
           </h1>
           <p className="home-hero__subtitle">
-            Find vetted fiduciary financial advisors for retirement, investing, tax and estate
-            planning. Compare fees and credentials, or get matched free based on your goals.
+            Find a financial advisor for retirement, investing, tax and estate planning. Compare
+            specialties, fees and credentials, or get matched free based on your goals.
           </p>
 
           <form className="home-hero__search" onSubmit={handleSearch}>
@@ -172,13 +172,13 @@ const HomePage = () => {
       <section className="home-trust">
         <div className="dcontainer home-trust__inner">
           <div className="home-trust__item">
-            <strong>Vetted</strong>
-            <span>Independent advisors</span>
+            <strong>Reviewed</strong>
+            <span>Profiles before listing</span>
           </div>
           <div className="home-trust__divider" />
           <div className="home-trust__item">
-            <strong>100%</strong>
-            <span>Fiduciary standard</span>
+            <strong>Listed</strong>
+            <span>Fiduciary status shown per profile</span>
           </div>
           <div className="home-trust__divider" />
           <div className="home-trust__item">
@@ -227,7 +227,7 @@ const HomePage = () => {
               {
                 num: "03",
                 title: "Connect with confidence",
-                body: "Reach out directly to advisors who are accepting clients. Every match is a fiduciary.",
+                body: "Reach out directly to advisors who are accepting clients. Review each profile's credentials, fees, and fiduciary status before you talk.",
                 color: "orange" as const,
               },
             ].map((step) => (
@@ -368,7 +368,7 @@ const HomePage = () => {
             </p>
             <ul className="home-why__list">
               {[
-                "Every advisor commits to a fiduciary standard",
+                "See each advisor's credentials, fees, and fiduciary status",
                 "Transparent fees, minimums, and specialties upfront",
                 "No pay-to-play rankings, ever",
                 "Compare advisors before you commit",
@@ -390,11 +390,11 @@ const HomePage = () => {
 
           <div className="home-why__cards">
             <div className="home-why__card home-why__card--1">
-              <span className="badge badge--green badge--sm">Fiduciary</span>
-              <h3>Your interests, legally first</h3>
+              <span className="badge badge--green badge--sm">Fiduciary status</span>
+              <h3>Check it per profile</h3>
               <p>
-                Every professional listed is held to a fiduciary standard. They must put your
-                interests ahead of their own.
+                Each advisor profile shows whether that advisor reports fiduciary status, so you
+                know what standard applies before you reach out.
               </p>
             </div>
             <div className="home-why__card home-why__card--2">
@@ -478,8 +478,8 @@ const Index = () => {
   return (
     <>
       <Seo
-        title="Find a Fiduciary Advisor | Financial Professional"
-        description="Find vetted fiduciary financial advisors for retirement, investing, tax and estate planning. Compare fees and credentials, or get matched free with our quiz."
+        title="Find a Financial Advisor | Financial Professional"
+        description="Find a financial advisor for retirement, investing, tax and estate planning. Compare specialties, fees and credentials, or get matched free with our quiz."
         structuredData={structuredData}
         canonicalUrl="https://financialprofessional.com/"
       />

@@ -199,7 +199,7 @@ export const CONTACT_HEADING_WITH_PREVIEW = "Your matches are ready";
 export const CONTACT_HEADING = "Where should we send your matches?";
 export const CONTACT_SUB_WITH_PREVIEW =
   "Enter your details below to reveal your personalized matches.";
-export const CONTACT_SUB = "We'll show you 5 vetted professionals right after.";
+export const CONTACT_SUB = "We'll show you 5 matching professionals right after.";
 
 export const MATCHES_FOUND_LABEL = "5 matches found";
 export const MATCHES_UNLOCK_HINT = "Enter your details to unlock";

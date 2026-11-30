@@ -91,7 +91,7 @@ const AccountantSpecialty = () => {
       <Seo
         title={seoTitle(`Accountants for ${specialty}`)}
         description={seoDescription(
-          `Find vetted accountants who specialize in ${specialty.toLowerCase()}`,
+          `Find accountants who specialize in ${specialty.toLowerCase()}`,
           "Compare credentials, services, industries served, and pricing before you reach out."
         )}
         canonicalUrl={canonical}
