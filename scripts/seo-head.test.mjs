@@ -21,3 +21,22 @@ test('public routes own their raw HTML metadata, even with duplicate template ta
     assert.ok(!html.includes('wrong.example'));
   }
 });
+
+test('404 and app shells do not canonicalize to the homepage', () => {
+  const template = readFileSync('index.html', 'utf8').replace(
+    '</head>',
+    '<link rel="canonical" href="https://financialprofessional.com/" /><meta property="og:url" content="https://financialprofessional.com/"></head>'
+  );
+  const html = applyHead(template, {
+    path: '/404',
+    title: 'Page Not Found | Financial Professional',
+    description: 'The page you are looking for could not be found.',
+    canonical: false,
+    robots: 'noindex, nofollow',
+  });
+  assert.equal(html.includes('rel="canonical"'), false);
+  assert.equal(html.includes('property="og:url"'), false);
+  assert.equal((html.match(/name="robots"/g) || []).length, 1);
+  assert.ok(html.includes('content="noindex, nofollow"'));
+  assert.ok(html.includes('<title>Page Not Found | Financial Professional</title>'));
+});

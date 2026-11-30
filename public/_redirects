@@ -1,6 +1,84 @@
+# Lovable publishes this site to Cloudflare's static asset server.
+# Redirects here run at the edge, before a file is served.
+#
+# Do not add a catch-all "/* /index.html 200". That rewrite is what made
+# unknown URLs, /index.html, /finpro/* and /category/investing/ return 200
+# with the homepage title and a canonical pointing at /.
+# A root 404.html (written by scripts/prerender.mjs) is served with status
+# 404 when nothing else matches. Real app URLs are files under dist/.
 
-# Serve the prerendered static HTML for each route when it exists,
-# otherwise fall back to the single-page app shell.
+# /index.html is the homepage file. Requesting it by name should not be a second URL.
+/index.html / 301
+
+# Legacy blog category archive. The app has no /category route.
+# /services/investment-management is the indexable investing hub: the
+# Investment Management specialty page, prerendered and linked from the homepage.
+# The journal's Investing label is only a ?category= filter on /blog, not its own page.
+/category/investing /services/investment-management 301
+/category/investing/ /services/investment-management 301
+
+# Legacy /finpro prefix. Keep the remainder when it is a current section.
+/finpro / 301
+/finpro/ / 301
+/finpro/advisors /advisors 301
+/finpro/advisors/ /advisors 301
+/finpro/find-a-financial-professional /find-a-financial-professional 301
+/finpro/find-a-financial-professional/ /find-a-financial-professional 301
+/finpro/financial-professionals /financial-professionals 301
+/finpro/financial-professionals/ /financial-professionals 301
+/finpro/services /services 301
+/finpro/services/ /services 301
+/finpro/accountants /accountants 301
+/finpro/accountants/ /accountants 301
+/finpro/accounting-firms /accounting-firms 301
+/finpro/accounting-firms/ /accounting-firms 301
+/finpro/firms /firms 301
+/finpro/firms/ /firms 301
+/finpro/calculators /calculators 301
+/finpro/calculators/ /calculators 301
+/finpro/blog /blog 301
+/finpro/blog/ /blog 301
+/finpro/advisor-registration /advisor-registration 301
+/finpro/advisor-registration/ /advisor-registration 301
+/finpro/accountant-registration /accountant-registration 301
+/finpro/accountant-registration/ /accountant-registration 301
+/finpro/for-advisors /for-advisors 301
+/finpro/for-advisors/ /for-advisors 301
+/finpro/for-accountants /for-accountants 301
+/finpro/for-accountants/ /for-accountants 301
+/finpro/advisor-profile /advisor-profile 301
+/finpro/advisor-profile/ /advisor-profile 301
+/finpro/terms /terms 301
+/finpro/terms/ /terms 301
+/finpro/privacy /privacy 301
+/finpro/privacy/ /privacy 301
+/finpro/app /app 301
+/finpro/app/ /app 301
+
+# Splats after the exact paths above. Anything else under /finpro goes home.
+/finpro/advisors/* /advisors/:splat 301
+/finpro/financial-professionals/* /financial-professionals/:splat 301
+/finpro/services/* /services/:splat 301
+/finpro/accountants/* /accountants/:splat 301
+/finpro/accounting-firms/* /accounting-firms/:splat 301
+/finpro/firms/* /firms/:splat 301
+/finpro/calculators/* /calculators/:splat 301
+/finpro/blog/* /blog/:splat 301
+/finpro/auth/* /auth/:splat 301
+/finpro/admin/* /admin/:splat 301
+/finpro/* / 301
+
+# Signed-in and admin screens are not prerendered. Serve the app shell
+# (no homepage canonical, noindex) instead of the homepage or a 404.
+/auth/* /spa.html 200
+/admin/* /spa.html 200
+/advisor-profile /spa.html 200
+/advisor-profile/ /spa.html 200
+/app /spa.html 200
+/app/ /spa.html 200
+
+# Prerendered directories. A 200 proxy serves the page file when it exists.
+# A slug with no file falls through to 404.html.
 
 # Investment firms
 /firms/:slug /firms/:slug/index.html 200
@@ -31,5 +109,13 @@
 /blog/:slug /blog/:slug/index.html 200
 /blog /blog/index.html 200
 
-# All other routes fallback to SPA
-/* /index.html 200
+# Other public pages that are their own files
+/find-a-financial-professional /find-a-financial-professional/index.html 200
+/calculators/:slug /calculators/:slug/index.html 200
+/calculators /calculators/index.html 200
+/advisor-registration /advisor-registration/index.html 200
+/accountant-registration /accountant-registration/index.html 200
+/for-advisors /for-advisors/index.html 200
+/for-accountants /for-accountants/index.html 200
+/terms /terms/index.html 200
+/privacy /privacy/index.html 200

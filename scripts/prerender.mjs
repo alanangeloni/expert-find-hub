@@ -9,6 +9,7 @@ import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { collectPages } from './seo-lib.mjs';
 import { applyHead } from './seo-head.mjs';
+import { injectFacetScript } from './advisors-robots.mjs';
 
 const DIST = resolve('dist');
 const SSR_ENTRY = resolve('dist-ssr/entry-server.js');
@@ -66,7 +67,57 @@ async function run() {
     } else {
       headOnly += 1;
     }
+    if (page.path === '/advisors') html = injectFacetScript(html);
     writeFileSync(outputPath(page.path), html);
+  };
+
+  const CLIENT_SHELL_ROUTES = [
+    '/auth/signin',
+    '/auth/signup',
+    '/auth/forgot-password',
+    '/auth/reset-password',
+    '/admin/blog',
+    '/admin/blog/new',
+    '/admin/entities',
+    '/advisor-profile',
+    '/app',
+  ];
+
+  // Unknown URLs must not receive the homepage. 404.html is what Cloudflare's
+  // asset server returns, with status 404, when no file matches. Client-only
+  // routes get a shell with no homepage canonical.
+  const writeEdgePages = async () => {
+    const notFound = {
+      path: '/404',
+      title: 'Page Not Found | Financial Professional',
+      description: 'The page you are looking for could not be found.',
+      canonical: false,
+      robots: 'noindex, nofollow',
+    };
+    let notFoundHtml = applyHead(template, notFound);
+    if (render) {
+      try {
+        const rendered = await render('/404');
+        notFoundHtml = applyBody(notFoundHtml, { path: '/404' }, rendered);
+      } catch (err) {
+        console.warn('prerender: 404 rendered head only:', err.message);
+      }
+    }
+    writeFileSync(join(DIST, '404.html'), notFoundHtml);
+
+    const shell = applyHead(template, {
+      path: '/spa',
+      title: 'Financial Professional',
+      description: 'Financial Professional',
+      canonical: false,
+      robots: 'noindex, nofollow',
+    }).replace('<!--app-html-->', '');
+    writeFileSync(join(DIST, 'spa.html'), shell);
+    for (const route of CLIENT_SHELL_ROUTES) {
+      const dir = join(DIST, ...route.replace(/^\//, '').split('/'));
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, 'index.html'), shell);
+    }
   };
 
   // A few routes at a time: data fetching is network-bound.
@@ -77,6 +128,7 @@ async function run() {
       while (queue.length) await renderPage(queue.shift());
     })
   );
+  await writeEdgePages();
   console.log(
     `prerender: ${full} full pages, ${headOnly} head-only, ${((Date.now() - started) / 1000).toFixed(1)}s`
   );
